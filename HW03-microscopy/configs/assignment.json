@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "normalization": {
+    "percentiles": [1.0, 99.8],
+    "scope": "training_split_per_microscope",
+    "sources": "all_training_raw_images_and_unique_training_references",
+    "clip_during_training": false,
+    "clip_for_storage_and_metrics": true
+  },
+  "classical_search": {
+    "selection_metric": "ssim",
+    "gaussian_sigmas": [0.5, 1.0, 1.5, 2.0, 3.0],
+    "wiener_windows": [3, 5, 7, 9, 11],
+    "richardson_lucy_psf_sigmas": [1.0, 1.5, 2.0],
+    "richardson_lucy_iterations": [2, 5, 10],
+    "richardson_lucy_padding": 24
+  },
+  "model": {
+    "base_channels": 32,
+    "depth": 3
+  },
+  "training": {
+    "patch_size": 128,
+    "patches_per_epoch": 800,
+    "validation_patches": 128,
+    "batch_size": 8,
+    "epochs": 60,
+    "learning_rate": 0.0004,
+    "weight_decay": 0.0,
+    "early_stopping_patience": 10,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 4,
+    "mixed_precision": true
+  },
+  "inference": {
+    "tile_size": 512,
+    "tile_halo": 64
+  }
+}
