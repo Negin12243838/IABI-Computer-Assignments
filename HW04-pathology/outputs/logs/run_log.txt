@@ -1,0 +1,129 @@
+device: cpu | encoder: CTransPath | root: $MIL_ROOT
+
+======================================================================
+[stage] download
+======================================================================
+[skip] data already downloaded
+[ok] train: 1808951 patches x 768 dims
+[ok] test: 890398 patches x 768 dims
+
+======================================================================
+[stage] eda
+======================================================================
+split  num_slides  num_positive_slides  num_negative_slides  total_patches  total_tumor_patches  avg_patches_per_slide
+train         269                  110                  159        1808951                73051                 6724.7
+ test         128                   46                   82         890398                46686                 6956.2
+[ok] saved $MIL_ROOT/outputs/figures/class_balance.png
+[ok] saved $MIL_ROOT/outputs/figures/bag_size_distribution.png
+[ok] saved $MIL_ROOT/outputs/figures/tumor_fraction.png
+[ok] saved $MIL_ROOT/outputs/figures/feature_norms.png
+[ok] saved $MIL_ROOT/outputs/figures/feature_pca.png
+
+======================================================================
+[stage] split
+======================================================================
+[ok] train: 228 slides | val: 41 slides
+[ok] saved $MIL_ROOT/outputs/figures/train_val_split_balance.png
+
+======================================================================
+[stage] train
+======================================================================
+[ok] train: 228 slides | val: 41 slides
+epoch 01 | train loss 0.5980 acc 0.592 | val loss 0.5399 acc 0.561 auc 0.6348 | lr 2.0e-04  *
+epoch 02 | train loss 0.4558 acc 0.715 | val loss 0.3715 acc 0.805 auc 0.8431 | lr 2.0e-04  *
+epoch 03 | train loss 0.2908 acc 0.860 | val loss 0.2720 acc 0.878 auc 0.9118 | lr 2.0e-04  *
+epoch 04 | train loss 0.2300 acc 0.917 | val loss 0.2905 acc 0.878 auc 0.8775 | lr 2.0e-04
+epoch 05 | train loss 0.1969 acc 0.943 | val loss 0.2792 acc 0.902 auc 0.9069 | lr 2.0e-04
+epoch 06 | train loss 0.2071 acc 0.939 | val loss 0.2398 acc 0.902 auc 0.9461 | lr 2.0e-04  *
+epoch 07 | train loss 0.1871 acc 0.961 | val loss 0.2556 acc 0.902 auc 0.9436 | lr 2.0e-04
+epoch 08 | train loss 0.1694 acc 0.969 | val loss 0.2642 acc 0.902 auc 0.9412 | lr 2.0e-04
+epoch 09 | train loss 0.1668 acc 0.974 | val loss 0.2021 acc 0.927 auc 0.9730 | lr 2.0e-04  *
+epoch 10 | train loss 0.1797 acc 0.969 | val loss 0.2461 acc 0.927 auc 0.9681 | lr 2.0e-04
+epoch 11 | train loss 0.1770 acc 0.965 | val loss 0.1692 acc 0.951 auc 0.9902 | lr 2.0e-04  *
+epoch 12 | train loss 0.1673 acc 0.965 | val loss 0.1784 acc 0.951 auc 0.9902 | lr 2.0e-04
+epoch 13 | train loss 0.1783 acc 0.978 | val loss 0.1918 acc 0.927 auc 0.9902 | lr 2.0e-04
+epoch 14 | train loss 0.1640 acc 0.969 | val loss 0.1699 acc 0.951 auc 0.9951 | lr 2.0e-04  *
+epoch 15 | train loss 0.1549 acc 0.969 | val loss 0.1590 acc 0.951 auc 0.9902 | lr 2.0e-04
+epoch 16 | train loss 0.1567 acc 0.969 | val loss 0.1516 acc 0.976 auc 0.9902 | lr 2.0e-04
+epoch 17 | train loss 0.1564 acc 0.978 | val loss 0.1507 acc 0.976 auc 0.9951 | lr 2.0e-04
+epoch 18 | train loss 0.1547 acc 0.974 | val loss 0.1706 acc 0.927 auc 0.9926 | lr 2.0e-04
+epoch 19 | train loss 0.1361 acc 1.000 | val loss 0.2578 acc 0.927 auc 0.9902 | lr 2.0e-04
+epoch 20 | train loss 0.1590 acc 0.978 | val loss 0.1963 acc 0.951 auc 0.9853 | lr 2.0e-04
+epoch 21 | train loss 0.1512 acc 0.978 | val loss 0.1629 acc 0.951 auc 0.9902 | lr 1.0e-04
+epoch 22 | train loss 0.1529 acc 0.982 | val loss 0.1751 acc 0.902 auc 0.9877 | lr 1.0e-04
+epoch 23 | train loss 0.1408 acc 0.991 | val loss 0.1637 acc 0.976 auc 0.9951 | lr 1.0e-04
+epoch 24 | train loss 0.1414 acc 0.996 | val loss 0.1490 acc 0.976 auc 0.9951 | lr 1.0e-04
+early stopping: no val_auc improvement for 10 epochs
+best val_auc=0.9951 | checkpoint: $MIL_ROOT/checkpoints/best_model.pt
+[ok] saved $MIL_ROOT/outputs/figures/training_curves.png
+
+======================================================================
+[stage] evaluate
+======================================================================
+
+--- test-set metrics ---
+AUC            0.9541
+Accuracy       0.9375
+F1             0.9130
+Sensitivity    0.9130
+Specificity    0.9512
+[ok] saved $MIL_ROOT/outputs/figures/confusion_matrix.png
+[ok] saved $MIL_ROOT/outputs/figures/roc_curve.png
+
+======================================================================
+[stage] ablation
+======================================================================
+k=  25: attention_topk AUC=0.9539 | random AUC=0.6626
+k=  50: attention_topk AUC=0.9531 | random AUC=0.7609
+k= 100: attention_topk AUC=0.9533 | random AUC=0.7580
+k= 250: attention_topk AUC=0.9533 | random AUC=0.8015
+k= 500: attention_topk AUC=0.9533 | random AUC=0.8212
+k=1000: attention_topk AUC=0.9541 | random AUC=0.8698
+k= all: attention_topk AUC=0.9541 | random AUC=0.9541
+
+--- top-k patch-selection ablation ---
+          strategy     k     AUC  Accuracy      F1  Sensitivity  Specificity  avg_patches  avg_time_ms  AUC_std
+0   attention_topk    25  0.9539    0.8594  0.8333       0.9783       0.7927      25.0000       4.5086   0.0000
+1           random    25  0.6626    0.7297  0.4357       0.2913       0.9756      25.0000       0.1981   0.0305
+2   attention_topk    50  0.9531    0.8672  0.8381       0.9565       0.8171      50.0000       4.5309   0.0000
+3           random    50  0.7609    0.7641  0.5403       0.3870       0.9756      50.0000       0.2225   0.0178
+4   attention_topk   100  0.9533    0.8984  0.8713       0.9565       0.8659     100.0000       4.5910   0.0000
+5           random   100  0.7580    0.7875  0.6128       0.4696       0.9659     100.0000       0.2778   0.0207
+6   attention_topk   250  0.9533    0.8984  0.8713       0.9565       0.8659     250.0000       4.8250   0.0000
+7           random   250  0.8015    0.8281  0.7057       0.5739       0.9707     250.0000       0.4925   0.0181
+8   attention_topk   500  0.9533    0.8906  0.8600       0.9348       0.8659     500.0000       5.1172   0.0000
+9           random   500  0.8212    0.8391  0.7352       0.6261       0.9585     500.0000       0.7717   0.0197
+10  attention_topk  1000  0.9541    0.9219  0.8958       0.9348       0.9146    1000.0000       5.4606   0.0000
+11          random  1000  0.8698    0.8688  0.7919       0.6957       0.9659    1000.0000       1.0950   0.0130
+12  attention_topk   all  0.9541    0.9375  0.9130       0.9130       0.9512    6956.2344       4.4411   0.0000
+13          random   all  0.9541    0.9375  0.9130       0.9130       0.9512    6956.2344       4.3087   0.0000
+[ok] saved $MIL_ROOT/outputs/figures/topk_ablation.png
+[ok] saved $MIL_ROOT/outputs/figures/ablation_k100_comparison.png
+
+======================================================================
+[stage] localization
+======================================================================
+
+--- localization summary ---
+n_tumor_slides_evaluated     46.0000
+mean_slide_AUC                0.9707
+median_slide_AUC              0.9931
+random_baseline_precision     0.0816
+mean_precision@10             0.7761
+mean_precision@50             0.5791
+mean_precision@100            0.5072
+
+======================================================================
+[stage] heatmaps
+======================================================================
+coordinate alignment:
+  identity                                : 128 slides
+26 of 46 tumor slides have >= 30 tumor patches
+worst    test_113_pos  n_tumor=5485  AUC=0.759  p@50=1.00
+[ok] saved $MIL_ROOT/outputs/figures/heatmap_worst_test_113_pos.png
+median   test_082_pos  n_tumor=290  AUC=0.985  p@50=0.98
+[ok] saved $MIL_ROOT/outputs/figures/heatmap_median_test_082_pos.png
+best     test_040_pos  n_tumor=1600  AUC=1.000  p@50=1.00
+[ok] saved $MIL_ROOT/outputs/figures/heatmap_best_test_040_pos.png
+largest  test_105_pos  n_tumor=20760  AUC=0.917  p@50=1.00
+[ok] saved $MIL_ROOT/outputs/figures/heatmap_largest_test_105_pos.png
